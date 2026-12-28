@@ -416,13 +416,24 @@
                     </div>
                 </div>
             </section>
-			            <div style="text-align: center; margin: 20px auto 0;">
-                <video controls playsinline preload="metadata"
-                       style="max-width: 100%; max-height: 500px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
-                    <source src="video.mp4#t=0.1" type="video/mp4">
-                    Twoja przeglądarka nie obsługuje odtwarzania wideo.
-                </video>
-            </div>
+			            <div style="text-align: center; margin: 20px 0;">
+    <video src="video.mp4#t=0.1" playsinline preload="metadata" onclick="otworzFilm(this)"
+           style="width: 220px; max-width: 100%; border-radius: 8px; cursor: pointer;"></video>
+    <p style="margin: 5px 0; font-size: 0.85em;">▶ Kliknij, aby obejrzeć</p>
+</div>
+<script>
+function otworzFilm(v) {
+    if (document.fullscreenElement) return;
+    v.controls = true;
+    v.currentTime = 0;
+    v.play();
+    function zamknij() { v.pause(); v.controls = false; }
+    v.onfullscreenchange = function () { if (!document.fullscreenElement) zamknij(); };
+    v.addEventListener('webkitendfullscreen', zamknij, { once: true }); // iPhone
+    if (v.requestFullscreen) v.requestFullscreen();
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+}
+</script>
         </div>
 
         <div id="autor" class="page-section">
