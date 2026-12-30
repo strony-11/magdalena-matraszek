@@ -374,6 +374,30 @@
         <div id="glowna" class="page-section active">
             <section class="book-hero">
                 <div class="book-cover-container">
+					<div style="margin-bottom: 20px;">
+    <video id="film" src="video.mp4#t=0.1" playsinline preload="metadata"
+           style="max-width: 100%; max-height: 170px; border-radius: 8px; cursor: pointer; transition: max-height 0.4s;"></video>
+</div>
+<script>
+(function () {
+    var v = document.getElementById('film');
+    var duzy = false;
+    function zmniejsz() {
+        duzy = false;
+        v.pause();
+        v.style.maxHeight = '170px';
+    }
+    v.onclick = function () {
+        if (duzy) return zmniejsz();
+        duzy = true;
+        v.style.maxHeight = '500px';
+        v.currentTime = 0;
+        v.play();
+    };
+    v.onended = zmniejsz;
+    window.addEventListener('hashchange', zmniejsz);
+})();
+</script>
                     <div class="book-cover">
                         <img fetchpriority="high" src="ksiazka.webp" alt="Wszystko jest OK">
                     </div>
@@ -398,30 +422,7 @@
                 </div>
 
                 <div class="book-info">
-                    <div style="margin-bottom: 10px;">
-    <video id="film" src="video.mp4#t=0.1" playsinline preload="metadata"
-           style="width: 180px; max-width: 100%; border-radius: 8px; cursor: pointer; transition: width 0.4s;"></video>
-</div>
-<script>
-(function () {
-    var v = document.getElementById('film');
-    var duzy = false;
-    function zmniejsz() {
-        duzy = false;
-        v.pause();
-        v.style.width = '180px';
-    }
-    v.onclick = function () {
-        if (duzy) return zmniejsz();
-        duzy = true;
-        v.style.width = Math.min(360, v.videoWidth || 360) + 'px';
-        v.currentTime = 0;
-        v.play();
-    };
-    v.onended = zmniejsz;
-    window.addEventListener('hashchange', zmniejsz);
-})();
-</script>
+					
 					<p class="subtitle">Premiera 14.01.2026r.</p>
                     <h1>Wszystko jest OK</h1>
                     <div style="font-size: 1.1em; color: #444; margin: 20px 0;">
